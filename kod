@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор примеров на сложение и вычитание</title>
+    <style>
+        body {
+            background-color: #87CEEB; /* голубой фон */
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .example {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Генератор примеров на сложение и вычитание</h1>
+<button onclick="generateExample()">Сгенерировать пример</button>
+
+<div id="examples"></div>
+
+<script>
+    function getRandomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generateExample() {
+        const isAddition = Math.random() < 0.5; // случайно выбираем операцию
+        let num1, num2, result, operation;
+
+        if (isAddition) {
+            // Генерация чисел для сложения
+            num1 = getRandomInt(-100, 100);
+            num2 = getRandomInt(-100, 100);
+            operation = '+';
+            result = num1 + num2;
+        } else {
+            // Генерация чисел для вычитания
+            num1 = getRandomInt(0, 100); // минимальное значение 0, чтобы избежать отрицательных результатов
+            num2 = getRandomInt(0, num1); // num2 не может быть больше num1
+            operation = '-';
+            result = num1 - num2;
+        }
+
+        const exampleDiv = document.createElement('div');
+        exampleDiv.className = 'example';
+        exampleDiv.innerHTML = `
+            <p>${num1} ${operation} ${num2} = ?</p>
+            <input type="number" id="answer${Date.now()}" />
+            <button onclick="checkAnswer(${result}, 'answer${Date.now()}')">Проверить</button>
+            <p id="feedback${Date.now()}" style="display:none;"></p>
+        `;
+        document.getElementById('examples').appendChild(exampleDiv);
+    }
+
+    function checkAnswer(correctAnswer, answerId) {
+        const userAnswer = parseInt(document.getElementById(answerId).value);
+        const feedbackId = 'feedback' + answerId.slice(-13); // из идентификатора ответа вытаскиваем уникальную часть
+        const feedback = document.getElementById(feedbackId);
+        
+        if (userAnswer === correctAnswer) {
+            feedback.innerHTML = 'Правильно!';
+            feedback.style.color = 'green';
+        } else {
+            feedback.innerHTML = `Неправильно! Правильный ответ: ${correctAnswer}`;
+            feedback.style.color = 'red';
+        }
+        feedback.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
